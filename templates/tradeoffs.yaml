@@ -1,0 +1,41 @@
+name: tradeoffs
+description: Compare two options and justify a choice
+slots:
+  - decision
+  - option_a
+  - option_b
+  - why_choose
+  - what_we_lose
+defaults:
+  option_a: |
+    - Simpler approach
+    - Fewer dependencies
+  option_b: |
+    - More robust approach
+    - More moving parts
+  why_choose: |
+    - Choose the option that maximizes learning and minimizes risk under time
+  what_we_lose: |
+    - Some flexibility and scalability for now
+prompt: |
+  TASK:
+  Analyze tradeoffs and choose an option.
+
+  DECISION:
+  {{decision}}
+
+  OPTION A:
+  {{option_a}}
+
+  OPTION B:
+  {{option_b}}
+
+  WHY CHOOSE (be explicit):
+  {{why_choose}}
+
+  WHAT WE LOSE / DEFER:
+  {{what_we_lose}}
+
+  FORMAT:
+  - 5-10 bullets
+  - Include a single-sentence final recommendation

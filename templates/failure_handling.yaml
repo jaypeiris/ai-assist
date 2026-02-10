@@ -1,0 +1,45 @@
+name: failure_handling
+description: Enumerate failure modes and how to handle them (retries, idempotency, recovery)
+slots:
+  - step
+  - failure_modes
+  - retries
+  - idempotency
+  - recovery
+defaults:
+  failure_modes: |
+    - Timeout
+    - 5xx
+    - Validation error
+    - Partial execution
+  retries: |
+    - Exponential backoff
+    - Max attempts
+    - Retry only safe/idempotent operations
+  idempotency: |
+    - Use idempotency keys per external side effect
+    - Store execution state transitions
+  recovery: |
+    - Dead-letter queue / manual replay
+    - Compensating action where appropriate
+prompt: |
+  TASK:
+  Provide a failure-handling plan.
+
+  STEP / OPERATION:
+  {{step}}
+
+  FAILURE MODES:
+  {{failure_modes}}
+
+  RETRY POLICY:
+  {{retries}}
+
+  IDEMPOTENCY STRATEGY:
+  {{idempotency}}
+
+  RECOVERY / REPLAY:
+  {{recovery}}
+
+  FORMAT:
+  Bullets only, practical and production-oriented.

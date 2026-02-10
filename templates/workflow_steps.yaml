@@ -1,0 +1,43 @@
+name: workflow_steps
+description: Linearize a workflow with decision points and side effects
+slots:
+  - trigger
+  - steps
+  - decision_points
+  - side_effects
+defaults:
+  steps: |
+    - Validate input
+    - Extract context
+    - Decide next action
+    - Execute tools
+    - Persist outcome
+    - Notify/emit event
+  decision_points: |
+    - Missing required context?
+    - Is action allowed?
+    - Confidence threshold met?
+  side_effects: |
+    - Outbound call/message
+    - CRM write
+    - Ticket creation
+prompt: |
+  TASK:
+  Define a clear workflow.
+
+  TRIGGER:
+  {{trigger}}
+
+  STEPS:
+  {{steps}}
+
+  DECISION POINTS:
+  {{decision_points}}
+
+  SIDE EFFECTS:
+  {{side_effects}}
+
+  OUTPUT:
+  - Numbered steps
+  - Mark decision points as [DECISION]
+  - Mark side effects as [SIDE EFFECT]

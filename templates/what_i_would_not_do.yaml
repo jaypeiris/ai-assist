@@ -1,0 +1,33 @@
+name: what_i_would_not_do
+description: List tempting ideas to avoid and why
+slots:
+  - tempting_ideas
+  - why_not
+  - revisit_later
+defaults:
+  tempting_ideas: |
+    - Over-abstracting early
+    - Building a full agent framework
+    - Optimizing for scale prematurely
+  why_not: |
+    - Adds risk and time
+    - Reduces clarity
+    - Harder to debug under pressure
+  revisit_later: |
+    - After core workflow is correct and observable
+prompt: |
+  TASK:
+  State what you would NOT do right now.
+
+  TEMPTING IDEAS:
+  {{tempting_ideas}}
+
+  WHY NOT:
+  {{why_not}}
+
+  WHEN TO REVISIT:
+  {{revisit_later}}
+
+  OUTPUT:
+  - Clear, confident bullets
+  - Keep it pragmatic, not dogmatic

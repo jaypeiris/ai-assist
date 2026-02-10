@@ -1,0 +1,13 @@
+name: brainstorm
+fields:
+  - name: problem
+    prompt: "What problem are you brainstorming about?"
+    required: true
+  - name: audience
+    prompt: "Who is the target audience?"
+    required: true
+    default: "general"
+  - name: count
+    prompt: "How many ideas to generate?"
+    required: true
+    default: "5"

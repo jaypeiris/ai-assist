@@ -1,0 +1,45 @@
+name: risks_guardrails
+description: Identify risks and propose one guardrail per risk
+slots:
+  - workflow
+  - user_risks
+  - data_risks
+  - operational_risks
+  - guardrails
+defaults:
+  user_risks: |
+    - Wrong user contacted
+    - Unclear consent / poor UX
+  data_risks: |
+    - Wrong record updated
+    - Duplicate writes
+  operational_risks: |
+    - Retries causing repeated side effects
+    - Vendor API outages
+  guardrails: |
+    - Verify identity/consent before action
+    - Idempotency keys on side effects
+    - Audit log every step
+    - Rate limits + circuit breakers
+prompt: |
+  TASK:
+  For the workflow below, list risks and propose guardrails.
+
+  WORKFLOW:
+  {{workflow}}
+
+  USER HARM RISKS:
+  {{user_risks}}
+
+  DATA INTEGRITY RISKS:
+  {{data_risks}}
+
+  OPERATIONAL RISKS:
+  {{operational_risks}}
+
+  GUARDRAILS (one per risk):
+  {{guardrails}}
+
+  OUTPUT:
+  - Table-like bullets: Risk -> Guardrail
+  - Keep each guardrail to 1 sentence

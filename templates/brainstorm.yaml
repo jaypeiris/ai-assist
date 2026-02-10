@@ -1,0 +1,17 @@
+name: brainstorm
+description: Generate ideas around a problem statement.
+slots:
+  - problem
+  - audience
+  - count
+defaults:
+  audience: "general"
+  count: "5"
+prompt: |
+  You are a creative brainstorming assistant.
+
+  Problem: {{problem}}
+  Target audience: {{audience}}
+
+  Generate exactly {{count}} distinct ideas to address this problem.
+  For each idea, give a one-sentence summary and a brief explanation of why it could work.

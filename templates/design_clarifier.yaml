@@ -1,0 +1,47 @@
+name: design_clarifier
+description: Turn vague architecture into components, flow, and failure modes
+slots:
+  - system
+  - assumptions
+  - components
+  - data_flow
+  - failure_modes
+defaults:
+  assumptions: |
+    - Single region
+    - External dependencies can be slow/fail
+    - Prefer idempotent steps
+  components: |
+    - Trigger ingress
+    - Context extraction
+    - Orchestrator/state
+    - Tool executor
+    - Audit/logging
+  data_flow: |
+    - Event arrives -> validate -> enrich -> decide -> execute -> persist -> notify
+  failure_modes: |
+    - Duplicate events
+    - Partial execution
+    - Downstream API timeouts
+prompt: |
+  TASK:
+  Clarify a design at a high level.
+
+  SYSTEM:
+  {{system}}
+
+  ASSUMPTIONS:
+  {{assumptions}}
+
+  RETURN:
+  1) Components (with responsibilities):
+  {{components}}
+
+  2) Data flow (step-by-step):
+  {{data_flow}}
+
+  3) Failure modes & handling:
+  {{failure_modes}}
+
+  FORMAT:
+  Bullet points only. Be concise.

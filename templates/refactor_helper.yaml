@@ -1,0 +1,30 @@
+name: refactor_helper
+description: Refactor code with constraints and intent
+slots:
+  - intent
+  - constraints
+  - code
+defaults:
+  intent: |
+    - Improve clarity and correctness
+  constraints: |
+    - Preserve behavior
+    - Add error handling
+    - Reduce complexity
+prompt: |
+  TASK:
+  Refactor the code below.
+
+  INTENT:
+  {{intent}}
+
+  CONSTRAINTS:
+  {{constraints}}
+
+  CODE:
+  {{code}}
+
+  OUTPUT:
+  - Provide refactored code only
+  - No markdown
+  - Include brief inline comments where helpful

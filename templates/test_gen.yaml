@@ -1,0 +1,29 @@
+name: test_generator
+description: Generate minimal tests and edge cases
+slots:
+  - behavior
+  - edge_cases
+  - code
+defaults:
+  behavior: |
+    - Primary success path
+  edge_cases: |
+    - Invalid inputs
+    - Timeouts / retries
+    - Idempotency / duplicate events
+prompt: |
+  TASK:
+  Generate a minimal test plan and sample tests for the code below.
+
+  EXPECTED BEHAVIOR:
+  {{behavior}}
+
+  EDGE CASES:
+  {{edge_cases}}
+
+  CODE:
+  {{code}}
+
+  OUTPUT:
+  - List a short test plan (5-10 bullets)
+  - Provide sample tests (choose a common framework; keep minimal)

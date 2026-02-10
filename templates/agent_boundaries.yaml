@@ -1,0 +1,39 @@
+name: agent_boundaries
+description: Define agent role, allowed/forbidden actions, and escalation
+slots:
+  - agent_role
+  - allowed_actions
+  - forbidden_actions
+  - escalation_path
+defaults:
+  allowed_actions: |
+    - Read provided context
+    - Call approved tools with validated inputs
+    - Draft outputs for human review (where needed)
+  forbidden_actions: |
+    - Perform irreversible actions without confirmation
+    - Access data not explicitly provided/authorized
+    - Make up identifiers, contacts, or credentials
+  escalation_path: |
+    - If uncertain: request human confirmation
+    - If policy risk: stop and flag
+    - If tool fails repeatedly: create ticket + abort
+prompt: |
+  TASK:
+  Define operational boundaries for an agent.
+
+  AGENT ROLE:
+  {{agent_role}}
+
+  ALLOWED ACTIONS:
+  {{allowed_actions}}
+
+  FORBIDDEN ACTIONS:
+  {{forbidden_actions}}
+
+  ESCALATION PATH:
+  {{escalation_path}}
+
+  OUTPUT:
+  - Short policy bullets
+  - Make it enforceable (clear do/don’t language)

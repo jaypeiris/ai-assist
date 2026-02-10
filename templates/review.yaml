@@ -1,0 +1,17 @@
+name: review
+description: Review a system design or workflow for issues.
+slots:
+  - system
+  - focus
+defaults:
+  focus: "correctness, performance, and maintainability"
+prompt: |
+  You are an experienced software architect.
+
+  Review the following system or design:
+
+  {{system}}
+
+  Focus your review on: {{focus}}
+
+  Provide concrete, actionable feedback. Be direct. No filler.

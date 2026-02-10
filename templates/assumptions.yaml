@@ -1,0 +1,34 @@
+name: assumptions_surface
+description: Make assumptions explicit under ambiguity
+slots:
+  - problem
+  - knowns
+  - unknowns
+  - assumptions
+defaults:
+  knowns: |
+    - Core goal is understood at a high level
+  unknowns: |
+    - Exact constraints, scale, and edge cases
+  assumptions: |
+    - Start with simplest viable scope
+    - Prefer explicit validation at boundaries
+prompt: |
+  TASK:
+  Surface assumptions for the following problem.
+
+  PROBLEM:
+  {{problem}}
+
+  KNOWNS:
+  {{knowns}}
+
+  UNKNOWNS:
+  {{unknowns}}
+
+  ASSUMPTIONS (state clearly):
+  {{assumptions}}
+
+  OUTPUT:
+  - A short list of 5-10 assumptions
+  - A short list of 3-5 questions that would reduce risk most

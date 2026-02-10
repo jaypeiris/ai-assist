@@ -1,0 +1,43 @@
+name: code_skeleton
+description: Minimal production-safe code skeleton
+slots:
+  - problem
+  - constraints
+  - non_goals
+  - risks
+defaults:
+  constraints: |
+    - Single-tenant
+    - Low volume
+    - External APIs can fail
+    - Optimize for clarity over cleverness
+  non_goals: |
+    - No scaling optimization
+    - No multi-agent debate
+    - No fancy abstractions
+  risks: |
+    - Duplicate execution
+    - Partial failure between steps
+    - Silent data corruption
+prompt: |
+  ROLE:
+  You are a senior software engineer.
+
+  PROBLEM:
+  {{problem}}
+
+  CONSTRAINTS:
+  {{constraints}}
+
+  NON-GOALS:
+  {{non_goals}}
+
+  RISKS TO CONSIDER:
+  {{risks}}
+
+  OUTPUT REQUIREMENTS:
+  - Provide a minimal code skeleton
+  - Explicit error handling
+  - Clear function boundaries
+  - Include TODOs for integrations
+  - No markdown, output code only

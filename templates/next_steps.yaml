@@ -1,0 +1,33 @@
+name: next_steps
+description: Summarize what to do next, what to improve, and what to defer
+slots:
+  - current_state
+  - next_improvements
+  - not_yet
+defaults:
+  next_improvements: |
+    - Add observability (logs/metrics)
+    - Add idempotency + replay tooling
+    - Tighten validation + schemas
+    - Add tests around failure paths
+  not_yet: |
+    - Scale optimization
+    - Multi-tenant complexity
+    - Fancy UI polish
+prompt: |
+  TASK:
+  Provide a crisp "next steps" plan.
+
+  CURRENT STATE:
+  {{current_state}}
+
+  NEXT IMPROVEMENTS:
+  {{next_improvements}}
+
+  NOT YET (deliberately deferred):
+  {{not_yet}}
+
+  OUTPUT:
+  - 3 short sections
+  - Bullet points only
+  - Prioritize highest-leverage improvements
